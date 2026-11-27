@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <title></title>
+
+  <!-- ================================================================
+    НАСТРОЙКИ ШАБЛОНА — МЕНЯЙТЕ ТОЛЬКО ЭТОТ БЛОК
+    Тексты, цены, цвета, фото, контакты и форма собраны здесь.
+  ================================================================= -->
+  <script>
+    const SITE = {
+      seo: {
+        title: "Барбер Артём — стрижки с точной формой",
+        description: "Демо-пример сайта барбера: мужские стрижки и оформление бороды"
+      },
+      brand: {
+        name: "Артём / барбер",
+        title: "Стрижка, которая держит форму",
+        subtitle: "Мужские стрижки и борода без спешки — под привычки, стиль и ритм жизни.",
+        eyebrow: "Демо-пример · барбер",
+        primaryButton: "Записаться",
+        secondaryButton: "Смотреть работы"
+      },
+
+      ui: {
+        nav: { services: "Услуги", gallery: "Работы", contacts: "Контакты" },
+        services: { kicker: "Услуги и цены", title: "Понятная стоимость до начала работы" },
+        gallery: { kicker: "Работы", title: "Форма, текстура, детали" },
+        about: { kicker: "О мастере" },
+        contacts: {
+          kicker: "Контакты", title: "Приходите на стрижку",
+          phone: "Телефон", address: "Адрес", schedule: "Часы работы",
+          telegram: "Telegram", whatsapp: "WhatsApp", map: "Открыть карту",
+          mapTitle: "Карта проезда к барбершопу"
+        },
+        booking: {
+          kicker: "Запись",
+          intro: "Оставьте контакты. Я уточню удобный день и свободное время в Telegram, WhatsApp или по телефону.",
+          name: "Имя", namePlaceholder: "Как к вам обращаться",
+          phone: "Телефон", phonePlaceholder: "+7 999 000-00-00",
+          service: "Услуга", servicePlaceholder: "Выберите услугу",
+          submit: "Отправить заявку", sending: "Отправляем…",
+          notConfigured: "Это демо-пример: заявки здесь не отправляются.",
+          error: "Не удалось отправить. Напишите мастеру в Telegram или WhatsApp."
+        },
+        reviews: { kicker: "Отзывы" },
+        footerTop: "Наверх"
+      },
+
+      // Два фирменных цвета: ink и accent. Остальное — нейтральный фон и текст.
+      colors: {
+        ink: "#181613",
+        accent: "#B96936",
+        paper: "#F5F1E9",
+        surface: "#EAE3D8",
+        muted: "#6F685F",
+        line: "#D8D0C4"
+      },
+
+      images: {
+        hero: {
+          src: "assets/hero.webp",
+          alt: "Барбер работает над мужской стрижкой",
+          width: 1774,
+          height: 887
+        },
+        gallery: [
+          { src: "assets/gallery-0.webp", alt: "Точная мужская стрижка ножницами" },
+          { src: "assets/gallery-1.webp", alt: "Оформление бороды опасной бритвой" },
+          { src: "assets/gallery-2.webp", alt: "Инструменты барбера на рабочем столе" },
+          { src: "assets/gallery-3.webp", alt: "Готовая мужская стрижка" }
+        ]
+      },
+
+      services: [
+        { name: "Мужская стрижка", note: "Подбор формы, мытьё и укладка", price: "2 500 ₽", time: "60 мин" },
+        { name: "Стрижка машинкой", note: "Одна или несколько насадок", price: "1 500 ₽", time: "40 мин" },
+        { name: "Борода и усы", note: "Форма, контуры и уход", price: "1 800 ₽", time: "45 мин" },
+        { name: "Стрижка + борода", note: "Полный образ за один визит", price: "3 900 ₽", time: "90 мин" },
+        { name: "Отец + сын", note: "Две стрижки, ребёнок до 12 лет", price: "4 000 ₽", time: "90 мин" }
+      ],
+
+      about: {
+        title: "Делаю форму, с которой удобно каждый день",
+        text: "Работаю барбером 6 лет. Сначала разбираю, как лежат волосы и сколько времени вы готовы тратить на укладку, затем предлагаю форму. Объясняю, как поддерживать результат дома, без лишних банок и сложных ритуалов.",
+        facts: ["6 лет в профессии", "Только по записи", "Консультация входит в услугу"]
+      },
+
+      contacts: {
+        phoneLabel: "+7 000 000-00-00",
+        phoneHref: "+70000000000",
+        address: "г. Калуга, адрес мастера",
+        schedule: "Ежедневно, 10:00–21:00",
+        telegram: "https://t.me/username",
+        whatsapp: "https://wa.me/70000000000",
+        mapLink: "https://www.openstreetmap.org/?mlat=54.5293&mlon=36.2754#map=16/54.5293/36.2754",
+        mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=36.2654%2C54.5243%2C36.2854%2C54.5343&layer=mapnik&marker=54.5293%2C36.2754"
+      },
+
+      booking: {
+        title: "Выберите услугу — я свяжусь и подтвержу время",
+        privacy: "Отправляя форму, вы соглашаетесь на обработку контактных данных.",
+        success: "Заявка отправлена. Скоро свяжусь с вами.",
+        subject: "Новая запись с сайта барбера",
+        // Создайте бесплатную форму на formspree.io и замените YOUR_FORM_ID.
+        formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID"
+      },
+
+      // Отзывы показываются только если enabled: true и добавлены реальные тексты.
+      reviews: {
+        enabled: false,
+        title: "Отзывы клиентов",
+        items: []
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #181613;
+      --accent: #b96936;
+      --paper: #f5f1e9;
+      --surface: #eae3d8;
+      --muted: #6f685f;
+      --line: #d8d0c4;
+      --radius-control: 8px;
+      --radius-card: 16px;
+      --page: min(100% - 40px, 1180px);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; width: 100%; }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent), white 28%); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: var(--page); margin-inline: auto; }
+    .section { padding-block: 80px; }
+    .section-head { display: grid; gap: 12px; margin-bottom: 32px; }
+    .kicker { margin: 0; color: var(--accent); font-size: 14px; font-weight: 600; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.08; }
+    h2 { max-width: 720px; margin-bottom: 0; font-size: clamp(32px, 8vw, 56px); letter-spacing: -.025em; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .button:hover { background: color-mix(in srgb, var(--accent), black 14%); }
+    .button:active { transform: scale(.98); }
+    .button--light { background: var(--paper); color: var(--ink); }
+    .button--light:hover { background: white; }
+    .button--ghost { border-color: color-mix(in srgb, white, transparent 64%); background: color-mix(in srgb, var(--ink), transparent 18%); }
+
+    .hero {
+      min-height: 760px;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .hero__image, .hero__shade { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+    .hero__image { object-fit: cover; object-position: 65% center; }
+    .hero__shade {
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(24, 22, 19, .48), rgba(24, 22, 19, .18) 28%, rgba(24, 22, 19, .76));
+    }
+    .hero__inner { width: var(--page); min-height: 760px; margin-inline: auto; display: flex; flex-direction: column; }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .logo { font-size: 15px; font-weight: 600; letter-spacing: .02em; text-decoration: none; }
+    .nav__links { display: none; }
+    .nav .button { min-height: 40px; padding: 8px 14px; }
+    .hero__content { max-width: 640px; margin-top: auto; padding-block: 64px 56px; }
+    .hero__eyebrow { margin-bottom: 16px; color: color-mix(in srgb, var(--paper), transparent 20%); font-size: 14px; }
+    .hero h1 { margin-bottom: 20px; font-size: clamp(44px, 11vw, 76px); letter-spacing: -.035em; text-wrap: balance; }
+    .hero__subtitle { max-width: 560px; margin-bottom: 32px; color: color-mix(in srgb, var(--paper), transparent 12%); font-size: 18px; line-height: 1.55; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .services { background: var(--paper); }
+    .services-grid { display: grid; gap: 12px; }
+    .service-card { min-height: 188px; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); background: color-mix(in srgb, var(--paper), white 22%); }
+    .service-card h3 { margin-bottom: 12px; font-size: 22px; }
+    .service-card p { margin-bottom: 24px; color: var(--muted); font-size: 14px; }
+    .service-card__meta { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .service-card__price { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .service-card__time { color: var(--muted); font-size: 13px; }
+
+    .gallery { padding-top: 0; }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gallery-grid figure { margin: 0; overflow: hidden; border-radius: 12px; background: var(--surface); }
+    .gallery-grid figure:nth-child(1) { grid-column: 1 / -1; }
+    .gallery-grid img { aspect-ratio: 4 / 5; object-fit: cover; transition: transform 400ms var(--ease); }
+    .gallery-grid figure:nth-child(1) img { aspect-ratio: 16 / 10; }
+    .gallery-grid figure:hover img { transform: scale(1.015); }
+
+    .about { background: var(--ink); color: var(--paper); }
+    .about__grid { display: grid; gap: 40px; }
+    .about h2 { margin-bottom: 24px; }
+    .about__text { max-width: 680px; color: color-mix(in srgb, var(--paper), transparent 20%); font-size: 18px; }
+    .facts { display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.16); }
+    .fact { padding-block: 20px; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 15px; }
+    .fact::before { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 12px; vertical-align: middle; background: var(--accent); }
+
+    .contacts__grid { display: grid; gap: 32px; }
+    .contact-list { display: grid; gap: 0; }
+    .contact-row { display: grid; gap: 4px; padding-block: 20px; border-top: 1px solid var(--line); }
+    .contact-row:last-child { border-bottom: 1px solid var(--line); }
+    .contact-row span { color: var(--muted); font-size: 13px; }
+    .contact-row a, .contact-row strong { font-size: 18px; font-weight: 500; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .social-link { padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: color-mix(in srgb, var(--paper), white 24%); text-decoration: none; transition: background-color 160ms var(--ease); }
+    .social-link:hover { background: var(--surface); }
+    .map { min-height: 360px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+    .map iframe { width: 100%; height: 100%; min-height: 360px; border: 0; filter: saturate(.65) contrast(.96); }
+
+    .booking { padding-block: 80px; background: var(--surface); }
+    .booking__grid { display: grid; gap: 32px; }
+    .booking__intro p { max-width: 560px; margin-top: 20px; color: var(--muted); }
+    .form { display: grid; gap: 16px; padding: 24px; border: 1px solid color-mix(in srgb, var(--ink), transparent 88%); border-radius: var(--radius-card); background: var(--paper); }
+    .field { display: grid; gap: 8px; }
+    .field label { font-size: 14px; font-weight: 500; }
+    .field input, .field select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: white; color: var(--ink); }
+    .field input::placeholder { color: color-mix(in srgb, var(--muted), transparent 12%); }
+    .form__privacy { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .form__status { min-height: 24px; margin: 0; color: var(--muted); font-size: 14px; }
+    .form__status.is-success { color: #2e6f4e; }
+    .form__status.is-error { color: #a43f32; }
+
+    .reviews-grid { display: grid; gap: 12px; }
+    .review { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-card); }
+    .review p { margin-bottom: 16px; }
+    .review footer { color: var(--muted); font-size: 14px; }
+
+    .footer { padding-block: 32px; background: var(--ink); color: color-mix(in srgb, var(--paper), transparent 22%); }
+    .footer__inner { display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+    .footer a { text-underline-offset: 3px; }
+
+    @media (min-width: 700px) {
+      :root { --page: min(100% - 64px, 1180px); }
+      .section { padding-block: 104px; }
+      .section-head { margin-bottom: 48px; }
+      .nav__links { display: flex; align-items: center; gap: 24px; }
+      .nav__links a { color: color-mix(in srgb, var(--paper), transparent 22%); font-size: 14px; text-decoration: none; }
+      .nav__links a:hover { color: var(--paper); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .gallery-grid figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+      .gallery-grid img, .gallery-grid figure:nth-child(1) img { height: 100%; aspect-ratio: 1 / 1; }
+      .about__grid { grid-template-columns: minmax(0, 1.7fr) minmax(260px, .8fr); gap: 80px; align-items: end; }
+      .contacts__grid { grid-template-columns: minmax(280px, .8fr) minmax(0, 1.4fr); gap: 64px; align-items: stretch; }
+      .booking__grid { grid-template-columns: minmax(0, 1fr) minmax(360px, .8fr); gap: 80px; align-items: start; }
+      .form { padding: 32px; }
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 980px) {
+      .hero, .hero__inner { min-height: 820px; }
+      .hero__image { object-position: center; }
+      .hero__shade { background: linear-gradient(90deg, rgba(24,22,19,.86) 0%, rgba(24,22,19,.58) 40%, rgba(24,22,19,.08) 72%); }
+      .hero__content { padding-bottom: 88px; }
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .service-card:first-child { grid-column: span 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  
+    .demo-banner { background: var(--ink); color: var(--paper); text-align: center; font-size: 13px; font-weight: 500; padding: 8px 16px; border-bottom: 2px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="demo-banner" role="note">Демо-пример. Мастер вымышленный, контакты и цены условные.</div>
+  <header class="hero" id="top">
+    <img class="hero__image" id="hero-image" alt="" fetchpriority="high">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="logo" href="#top" id="logo"></a>
+        <div class="nav__links">
+          <a href="#services" id="nav-services"></a>
+          <a href="#gallery" id="nav-gallery"></a>
+          <a href="#contacts" id="nav-contacts"></a>
+        </div>
+        <a class="button button--light" href="#booking" data-primary-button></a>
+      </nav>
+      <div class="hero__content">
+        <p class="hero__eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-title"></h1>
+        <p class="hero__subtitle" id="hero-subtitle"></p>
+        <div class="hero__actions">
+          <a class="button button--light" href="#booking" data-primary-button></a>
+          <a class="button button--ghost" href="#gallery" id="secondary-button"></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" id="services-kicker"></p>
+          <h2 id="services-title"></h2>
+        </div>
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" id="gallery-kicker"></p>
+          <h2 id="gallery-title"></h2>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about__grid">
+        <div>
+          <p class="kicker" id="about-kicker"></p>
+          <h2 id="about-title"></h2>
+          <p class="about__text" id="about-text"></p>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" id="contacts-kicker"></p>
+          <h2 id="contacts-title"></h2>
+        </div>
+        <div class="contacts__grid">
+          <div>
+            <div class="contact-list">
+              <div class="contact-row"><span id="contact-phone-label"></span><a id="phone" href=""></a></div>
+              <div class="contact-row"><span id="contact-address-label"></span><strong id="address"></strong></div>
+              <div class="contact-row"><span id="contact-schedule-label"></span><strong id="schedule"></strong></div>
+            </div>
+            <div class="socials">
+              <a class="social-link" id="telegram" href="" target="_blank" rel="noopener"></a>
+              <a class="social-link" id="whatsapp" href="" target="_blank" rel="noopener"></a>
+              <a class="social-link" id="map-link" href="" target="_blank" rel="noopener"></a>
+            </div>
+          </div>
+          <div class="map">
+            <iframe id="map" title="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="wrap booking__grid">
+        <div class="booking__intro">
+          <p class="kicker" id="booking-kicker"></p>
+          <h2 id="booking-title"></h2>
+          <p id="booking-intro"></p>
+        </div>
+        <form class="form" id="booking-form" method="POST">
+          <div class="field">
+            <label for="name" id="form-name-label"></label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="client-phone" id="form-phone-label"></label>
+            <input id="client-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="field">
+            <label for="service" id="form-service-label"></label>
+            <select id="service" name="service" required></select>
+          </div>
+          <input type="hidden" id="form-subject" name="_subject" value="">
+          <button class="button" type="submit" id="form-submit"></button>
+          <p class="form__privacy" id="privacy"></p>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" hidden>
+      <div class="wrap">
+        <div class="section-head"><p class="kicker" id="reviews-kicker"></p><h2 id="reviews-title"></h2></div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span id="footer-name"></span>
+      <a href="#top" id="footer-top"></a>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => document.querySelectorAll(selector);
+
+    Object.entries(SITE.colors).forEach(([key, value]) => {
+      document.documentElement.style.setProperty(`--${key}`, value);
+    });
+
+    document.title = SITE.seo.title;
+    document.querySelector('meta[name="description"]').content = SITE.seo.description;
+    $("#logo").textContent = SITE.brand.name;
+    $("#hero-eyebrow").textContent = SITE.brand.eyebrow;
+    $("#hero-title").textContent = SITE.brand.title;
+    $("#hero-subtitle").textContent = SITE.brand.subtitle;
+    $("#secondary-button").textContent = SITE.brand.secondaryButton;
+    $$('[data-primary-button]').forEach((button) => button.textContent = SITE.brand.primaryButton);
+    $("#hero-image").src = SITE.images.hero.src;
+    $("#hero-image").alt = SITE.images.hero.alt;
+    $("#hero-image").width = SITE.images.hero.width;
+    $("#hero-image").height = SITE.images.hero.height;
+    $("#nav-services").textContent = SITE.ui.nav.services;
+    $("#nav-gallery").textContent = SITE.ui.nav.gallery;
+    $("#nav-contacts").textContent = SITE.ui.nav.contacts;
+    $("#services-kicker").textContent = SITE.ui.services.kicker;
+    $("#services-title").textContent = SITE.ui.services.title;
+    $("#gallery-kicker").textContent = SITE.ui.gallery.kicker;
+    $("#gallery-title").textContent = SITE.ui.gallery.title;
+
+    $("#services-grid").innerHTML = SITE.services.map((service) => `
+      <article class="service-card">
+        <h3>${service.name}</h3>
+        <p>${service.note}</p>
+        <div class="service-card__meta">
+          <span class="service-card__price">${service.price}</span>
+          <span class="service-card__time">${service.time}</span>
+        </div>
+      </article>
+    `).join("");
+
+    $("#gallery-grid").innerHTML = SITE.images.gallery.map((image, index) => `
+      <figure>
+        <img src="${image.src}" alt="${image.alt}" width="900" height="700" loading="lazy" decoding="async">
+      </figure>
+    `).join("");
+
+    $("#about-title").textContent = SITE.about.title;
+    $("#about-text").textContent = SITE.about.text;
+    $("#about-kicker").textContent = SITE.ui.about.kicker;
+    $("#facts").innerHTML = SITE.about.facts.map((fact) => `<div class="fact">${fact}</div>`).join("");
+
+    $("#phone").textContent = SITE.contacts.phoneLabel;
+    $("#phone").href = `tel:${SITE.contacts.phoneHref}`;
+    $("#address").textContent = SITE.contacts.address;
+    $("#schedule").textContent = SITE.contacts.schedule;
+    $("#telegram").href = SITE.contacts.telegram;
+    $("#whatsapp").href = SITE.contacts.whatsapp;
+    $("#map-link").href = SITE.contacts.mapLink;
+    $("#map").src = SITE.contacts.mapEmbed;
+    $("#contacts-kicker").textContent = SITE.ui.contacts.kicker;
+    $("#contacts-title").textContent = SITE.ui.contacts.title;
+    $("#contact-phone-label").textContent = SITE.ui.contacts.phone;
+    $("#contact-address-label").textContent = SITE.ui.contacts.address;
+    $("#contact-schedule-label").textContent = SITE.ui.contacts.schedule;
+    $("#telegram").textContent = SITE.ui.contacts.telegram;
+    $("#whatsapp").textContent = SITE.ui.contacts.whatsapp;
+    $("#map-link").textContent = SITE.ui.contacts.map;
+    $("#map").title = SITE.ui.contacts.mapTitle;
+
+    $("#booking-title").textContent = SITE.booking.title;
+    $("#booking-kicker").textContent = SITE.ui.booking.kicker;
+    $("#booking-intro").textContent = SITE.ui.booking.intro;
+    $("#privacy").textContent = SITE.booking.privacy;
+    $("#form-name-label").textContent = SITE.ui.booking.name;
+    $("#name").placeholder = SITE.ui.booking.namePlaceholder;
+    $("#form-phone-label").textContent = SITE.ui.booking.phone;
+    $("#client-phone").placeholder = SITE.ui.booking.phonePlaceholder;
+    $("#form-service-label").textContent = SITE.ui.booking.service;
+    $("#form-submit").textContent = SITE.ui.booking.submit;
+    $("#form-subject").value = SITE.booking.subject;
+    $("#service").innerHTML = `<option value="">${SITE.ui.booking.servicePlaceholder}</option>` + SITE.services
+      .map((service) => `<option value="${service.name}">${service.name} — ${service.price}</option>`).join("");
+
+    if (SITE.reviews.enabled && SITE.reviews.items.length) {
+      $("#reviews").hidden = false;
+      $("#reviews-kicker").textContent = SITE.ui.reviews.kicker;
+      $("#reviews-title").textContent = SITE.reviews.title;
+      $("#reviews-grid").innerHTML = SITE.reviews.items.map((review) => `
+        <blockquote class="review"><p>${review.text}</p><footer>${review.name}</footer></blockquote>
+      `).join("");
+    }
+
+    $("#footer-name").textContent = `© ${new Date().getFullYear()} ${SITE.brand.name}`;
+    $("#footer-top").textContent = SITE.ui.footerTop;
+
+    const form = $("#booking-form");
+    const status = $("#form-status");
+    form.action = SITE.booking.formspreeEndpoint;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      status.className = "form__status";
+
+      if (SITE.booking.formspreeEndpoint.includes("YOUR_FORM_ID")) {
+        status.textContent = SITE.ui.booking.notConfigured;
+        status.classList.add("is-error");
+        return;
+      }
+
+      const button = form.querySelector("button[type='submit']");
+      button.disabled = true;
+      button.textContent = SITE.ui.booking.sending;
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Formspree request failed");
+        form.reset();
+        status.textContent = SITE.booking.success;
+        status.classList.add("is-success");
+      } catch (error) {
+        status.textContent = SITE.ui.booking.error;
+        status.classList.add("is-error");
+      } finally {
+        button.disabled = false;
+        button.textContent = SITE.ui.booking.submit;
+      }
+    });
+  </script>
+</body>
+</html>
