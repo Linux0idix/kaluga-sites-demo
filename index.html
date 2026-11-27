@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Два демонстрационных сайта-визитки для мастеров из Калуги">
+  <title>Сайты-визитки для мастеров — демо</title>
+  <style>
+    :root { color-scheme: light; --ink: #1f1b16; --paper: #f7f4ee; --card: #fdfbf7; --muted: #6f685f; --line: rgba(31,27,22,.1); --accent: #9a4f2d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(100%, 880px); }
+    h1 { max-width: 680px; margin: 0 0 16px; font-size: clamp(36px, 7vw, 64px); line-height: 1.04; font-weight: 500; letter-spacing: -.03em; }
+    .intro { max-width: 560px; margin: 0 0 48px; color: var(--muted); font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    a { min-height: 220px; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: inherit; text-decoration: none; transition: border-color 160ms ease, transform 160ms ease; }
+    a:hover { border-color: rgba(31,27,22,.28); }
+    a:active { transform: scale(.98); }
+    a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent), white 30%); outline-offset: 3px; }
+    .label { margin-bottom: auto; color: var(--accent); font-size: 14px; }
+    h2 { margin: 32px 0 8px; font-size: 28px; font-weight: 500; }
+    .card-copy { margin: 0; color: var(--muted); }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 640px) { body { padding: 24px 20px; } .intro { margin-bottom: 32px; } .grid { grid-template-columns: 1fr; } a { min-height: 176px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Два сайта-визитки для мастеров</h1>
+    <p class="intro">Демонстрационные версии для барбера и мастера маникюра. Контакты, имена и цены условные.</p>
+    <div class="grid">
+      <a href="barber-demo/">
+        <span class="label">Барбер</span>
+        <h2>Стрижка и борода</h2>
+        <p class="card-copy">Тёплая подача, услуги, работы и форма записи</p>
+      </a>
+      <a href="manicure-demo/">
+        <span class="label">Маникюр</span>
+        <h2>Покрытие и уход</h2>
+        <p class="card-copy">Спокойная студия, цены, галерея и контакты</p>
+      </a>
+    </div>
+    <footer>Демо-примеры · Калуга · 2026</footer>
+  </main>
+</body>
+</html>
