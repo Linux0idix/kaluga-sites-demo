@@ -373,6 +373,69 @@
       .service-card:first-child { grid-column: auto; }
     }
   </style>
+  <style>
+    /* 2026 editorial rebuild: quiet studio, generous rhythm, tactile details */
+    :root { --nail-ink:#2b2026; --nail-wine:#7f2e4e; --nail-rose:#d9aebe; --nail-milk:#fbf8f3; --nail-sand:#eee5dc; --nail-line:#d6c8c8; }
+    body { background:var(--nail-milk); color:var(--nail-ink); font-family:Manrope,sans-serif; }
+    .wrap,.hero__inner { width:min(calc(100% - 48px),1200px); }
+    .demo-banner { padding:10px 20px; border:0; background:var(--nail-wine); color:#fff9f5; font-size:14px; font-weight:500; }
+    .hero { min-height:940px; background:var(--nail-milk); }
+    .hero__inner { min-height:940px; }
+    .nav { min-height:84px; border-bottom:1px solid var(--nail-line); color:var(--nail-ink); }
+    .logo { font-size:15px; font-weight:700; letter-spacing:-.02em; }
+    .nav__links { display:flex; gap:30px; }
+    .nav__links a { color:#75656c; text-decoration:none; font-size:14px; }
+    .nav .button { background:var(--nail-wine); color:#fff; border-color:var(--nail-wine); }
+    .hero__image { inset:136px 3vw 48px auto; width:47%; height:calc(100% - 184px); object-fit:cover; object-position:center; border-radius:220px 220px 14px 14px; filter:saturate(.72) contrast(.96); }
+    .hero__shade { display:none; }
+    .hero__content { width:50%; max-width:600px; margin:0; padding:178px 50px 120px 0; }
+    .hero__eyebrow { color:var(--nail-wine); font-weight:600; }
+    .hero h1 { margin-bottom:30px; color:var(--nail-ink); font:400 clamp(68px,7.6vw,112px)/.89 "PT Serif",serif; letter-spacing:-.055em; }
+    .hero__subtitle { max-width:490px; color:#75656c; font-size:18px; }
+    .hero__actions .button--light { background:var(--nail-wine); color:#fff; }
+    .hero__actions .button--ghost { border-color:var(--nail-line); color:var(--nail-ink); }
+    .section { padding-block:120px; }
+    .section-head { grid-template-columns:180px 1fr; align-items:start; gap:40px; margin-bottom:58px; }
+    .kicker { color:var(--nail-wine); font-weight:600; }
+    h2 { max-width:780px; font:400 clamp(44px,5.7vw,72px)/1 "PT Serif",serif; letter-spacing:-.035em; }
+    .services { background:var(--nail-sand); }
+    .services-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 70px; border-top:1px solid var(--nail-line); }
+    .service-card { min-height:0; display:grid; grid-template-columns:1fr auto; gap:8px 22px; padding:28px 0; border:0; border-bottom:1px solid var(--nail-line); border-radius:0; background:transparent; }
+    .service-card::before { display:none; }
+    .service-card h3 { grid-column:1; margin:0; font:400 25px/1.1 "PT Serif",serif; }
+    .service-card p { grid-column:1; margin:0; color:#796b70; }
+    .service-card__meta { grid-column:2; grid-row:1/3; display:grid; justify-items:end; align-content:center; gap:8px; margin:0; padding:0; border:0; }
+    .service-card__price { color:var(--nail-wine); font-size:20px; font-weight:600; }
+    .gallery { background:var(--nail-milk); }
+    .gallery-grid { display:grid; grid-template-columns:.8fr 1.2fr .8fr; grid-template-rows:300px 360px; gap:16px; }
+    .gallery-grid figure,.gallery-grid figure:nth-child(n) { grid-column:auto; grid-row:auto; border-radius:0; background:var(--nail-sand); }
+    .gallery-grid figure:nth-child(1) { grid-row:1/3; margin-top:70px; }
+    .gallery-grid figure:nth-child(2) { grid-column:2; grid-row:1/3; }
+    .gallery-grid figure:nth-child(4) { margin-bottom:70px; }
+    .gallery-grid img,.gallery-grid figure:nth-child(1) img { height:100%; aspect-ratio:auto; filter:saturate(.75); }
+    .about { background:var(--nail-wine); color:#fff9f5; }
+    .about .kicker { color:#f1c7d7; }
+    .about__grid { grid-template-columns:1.25fr .75fr; gap:100px; }
+    .about__text { color:#f0dce4; font-size:19px; }
+    .facts { border-top:1px solid rgba(255,255,255,.3); }
+    .fact { border-bottom-color:rgba(255,255,255,.3); }
+    .fact::before { width:8px; height:8px; border-radius:50%; background:var(--nail-rose); }
+    .contacts { background:var(--nail-milk); }
+    .contacts__grid { grid-template-columns:.75fr 1.25fr; gap:70px; }
+    .contact-row { grid-template-columns:120px 1fr; align-items:baseline; border-top-color:var(--nail-line); }
+    .contact-row:last-child { border-bottom-color:var(--nail-line); }
+    .social-link { border-radius:999px; border-color:var(--nail-line); background:transparent; }
+    .map { border:0; border-radius:180px 180px 14px 14px; filter:saturate(.55); }
+    .booking { padding-block:120px; background:var(--nail-sand); }
+    .booking__grid { grid-template-columns:.9fr 1.1fr; gap:90px; }
+    .booking__intro p { color:#75656c; }
+    .form { padding:42px; border:1px solid var(--nail-line); border-radius:160px 160px 16px 16px; background:var(--nail-milk); box-shadow:none; }
+    .field input,.field select { border-color:var(--nail-line); border-radius:8px; background:#fff; }
+    .form .button { background:var(--nail-wine); }
+    .footer { background:var(--nail-ink); color:#d6c8cc; }
+    @media(max-width:900px){.nav__links{display:none}.hero,.hero__inner{min-height:980px}.hero__content{width:100%;max-width:720px;padding:110px 0 520px}.hero__image{inset:auto 0 40px;width:72%;height:500px;border-radius:180px 180px 10px 10px}.section-head{grid-template-columns:1fr;gap:12px}.services-grid{grid-template-columns:1fr;gap:0}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:420px 250px 250px}.gallery-grid figure:nth-child(n){margin:0;grid-column:auto;grid-row:auto}.gallery-grid figure:nth-child(2){grid-row:1/3}.about__grid,.contacts__grid,.booking__grid{grid-template-columns:1fr;gap:50px}.form{border-radius:110px 110px 16px 16px}}
+    @media(max-width:600px){.wrap,.hero__inner{width:calc(100% - 28px)}.demo-banner{font-size:13px}.hero,.hero__inner{min-height:850px}.nav{min-height:68px}.hero__content{padding-top:80px;padding-bottom:430px}.hero h1{font-size:62px}.hero__image{width:88%;height:410px}.section{padding-block:82px}.section-head{margin-bottom:36px}.services-grid{display:block}.service-card{grid-template-columns:1fr}.service-card__meta{grid-column:1;grid-row:auto;justify-items:start;display:flex}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:320px 210px 210px}.gallery-grid figure:nth-child(2){grid-row:1/3}.gallery-grid figure:last-child{grid-column:1/-1}.contact-row{grid-template-columns:1fr}.form{padding:30px 22px;border-radius:80px 80px 12px 12px}.booking{padding-block:82px}}
+  </style>
 </head>
 <body>
   <div class="demo-banner" role="note">Демо-пример. Мастер вымышленный, контакты и цены условные.</div>
